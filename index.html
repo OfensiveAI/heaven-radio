@@ -349,7 +349,7 @@ feed.addEventListener("scroll",()=>{clearTimeout(st);
   if(i!==idx)$("#pl").classList.remove("show");
   st=setTimeout(()=>{const j=Math.round(feed.scrollTop/feed.clientHeight);if(started){if(j!==idx)activate(j);else $("#pl").classList.toggle("show",slide(idx)?.classList.contains("live"))}},120)},{passive:true});
 
-setInterval(()=>{if(!player||!player.getDuration)return;const d=player.getDuration(),t=player.getCurrentTime();const s=slide(idx);if(s&&d)s.querySelector(".bar i").style.width=(t/d*100)+"%"},300);
+let lastT=0;setInterval(()=>{if(!player||!player.getDuration)return;const d=player.getDuration(),t=player.getCurrentTime();const s=slide(idx);if(s&&d)s.querySelector(".bar i").style.width=(t/d*100)+"%";if(s&&t>lastT+.2&&!s.classList.contains("live")){s.classList.add("live","playing");s.classList.remove("loading");$("#pl").classList.add("show");s.querySelector(".flash").classList.remove("show")}lastT=t},300);
 
 // ===== interactions
 let lastTap=0,tapT;
