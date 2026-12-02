@@ -383,6 +383,8 @@ document.addEventListener("keydown",e=>{if(!started)return;
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)}
 
 $("#count").textContent=`${VIDS.length} TikTok videos · plays forever · no ads`;
+// live feed: videos.json is refreshed daily with new challenge videos
+fetch("videos.json?t="+Date.now()).then(r=>r.json()).then(j=>{const have=new Set(VIDS.map(v=>v.id));let n=0;(j.videos||[]).forEach(([c,u,id])=>{if(id&&CAT[c]&&!have.has(id)){have.add(id);VIDS.push({u,id,c,cat:CAT[c]});n++}});$("#count").textContent=`${VIDS.length} TikTok videos · plays forever · no ads`;if(n&&!started)setTab(tab)}).catch(()=>{});
 $("#enter").onclick=()=>{$("#gate").classList.add("gone");started=true;const i=Math.round(feed.scrollTop/feed.clientHeight);idx=-1;activate(i);if(ls.get("hr3-hint",0))$("#hint").remove();else ls.set("hr3-hint",1)};
 setTab(TABS.some(t=>t[0]===tab)?tab:"foryou");
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
