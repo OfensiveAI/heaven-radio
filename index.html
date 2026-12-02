@@ -277,7 +277,7 @@ const slide=i=>feed.querySelector(`.slide[data-i="${i}"]`);
 
 // ===== TikTok players: current + next are mounted, the rest are placeholders
 const P="https://www.tiktok.com/player/v1/";
-const params="?autoplay=0&loop=0&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=1&description=0&rel=0&native_context_menu=0&closed_caption=0";
+const params="?loop=0&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=1&description=0&rel=0&native_context_menu=0&closed_caption=0&embed_from=embed&autoplay=1";
 const frames=new Map();
 function mount(i){
   if(frames.has(i)||!list[i])return;const s=slide(i);if(!s)return;
@@ -293,10 +293,9 @@ function activate(i){
   if(i===idx||!list[i])return;
   const prev=idx;idx=i;
   if(prev>=0){send(prev,"pause");slide(prev)?.classList.remove("live","playing","loading")}
-  for(const k of [...frames.keys()])if(k<i-1||k>i+1)unmount(k);
-  mount(i);mount(i+1);
+  for(const k of [...frames.keys()])if(k!==i)unmount(k);
+  mount(i);
   const s=slide(i);s.classList.add("loading");
-  if(ready.has(i))startPlay(i);
   if(list.length-i<5)more(6);
   clearTimeout(watchdog);watchdog=setTimeout(()=>{if(idx===i&&!s.classList.contains("playing")){toast("Skipping a video that won't load");skip(i)}},12000);
   renderNext();
@@ -307,7 +306,7 @@ window.addEventListener("message",e=>{
   const m=e.data;if(!m||m["x-tiktok-player"]!==true)return;
   let i=-1;for(const [k,f] of frames)if(f.contentWindow===e.source)i=k;if(i<0)return;
   const s=slide(i);
-  if(m.type==="onPlayerReady"){ready.add(i);if(i===idx&&started)startPlay(i);else send(i,"pause")}
+  if(m.type==="onPlayerReady"){ready.add(i);if(i===idx&&started){if(muted)send(i,"mute")}else send(i,"pause")}
   else if(m.type==="onStateChange"){
     if(i!==idx)return;
     if(m.value===1){s.classList.add("live","playing");s.classList.remove("loading")}
