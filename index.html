@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Heaven Radio">
 <title>Heaven Radio</title>
-<meta name="description" content="Heaven Radio: nonstop Christian and gospel music videos. Swipe, worship, repeat.">
+<meta name="description" content="Heaven Radio: nonstop Christian TikTok dance challenges and worship moments. Swipe, praise, repeat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -167,6 +167,23 @@ svg{display:block}
   .mlogo{display:flex}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tt{position:absolute;inset:0;background:#000}
+.tt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shield{position:absolute;inset:0;z-index:2}
+.slide .meta,.slide .rail,.slide .flash,.slide .loader{z-index:3}
+.slide .shade{z-index:1;background:linear-gradient(180deg,rgba(6,7,26,.6) 0%,transparent 18%,transparent 75%,rgba(6,7,26,.55) 100%)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 40%,#2a1f6b,#06071a)}
+.ph b{font-size:15px;color:var(--dim);font-weight:500}
+.meta{bottom:auto;top:calc(env(safe-area-inset-top) + 64px);left:14px;right:auto}
+.creator{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-weight:600;font-size:14px}
+.creator i{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;color:#2a1a00;font-style:normal;font-weight:800;font-size:13px}
+.meta .badge{margin:0 0 0 6px;vertical-align:middle}
+.rail{bottom:calc(env(safe-area-inset-bottom) + 120px)}
+#soundPill{position:absolute;z-index:6;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,var(--gold2),var(--gold));color:#2a1a00;font-weight:700;font-size:14px;box-shadow:0 8px 30px rgba(247,201,107,.4)}
+#soundPill.show{display:flex}
+.next .qi{grid-template-columns:44px 1fr}
+.qi .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3a2b90,#f7c96b);display:grid;place-items:center;font-weight:800}
 </style>
 </head>
 <body>
@@ -179,7 +196,7 @@ svg{display:block}
       <div class="c"></div>
     </div>
     <h1>Heaven <b>Radio</b></h1>
-    <p>Nonstop Christian &amp; gospel music videos. Swipe for the next song or let heaven keep playing.</p>
+    <p>Nonstop Christian dance challenges, praise breaks and worship moments from TikTok. Swipe or let heaven keep playing.</p>
     <button id="enter"><svg class="ico" viewBox="0 0 24 24" style="fill:#2a1a00;stroke:none"><path d="M7 4.5v15l13-7.5z"/></svg>Enter Heaven</button>
     <div class="count" id="count"></div>
   </div>
@@ -189,237 +206,185 @@ svg{display:block}
   <aside class="side">
     <div class="logo"><svg class="halo" viewBox="0 0 40 40"><defs><radialGradient id="lg"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#ffe4a3"/><stop offset="1" stop-color="#f7c96b"/></radialGradient></defs><circle cx="20" cy="20" r="18" fill="url(#lg)"/><path d="M20 10v20M13 17h14" stroke="#3a2600" stroke-width="3" stroke-linecap="round"/></svg>Heaven&nbsp;<b>Radio</b></div>
     <nav class="nav" id="nav"></nav>
-    <div class="foot">Official music videos stream through YouTube, so every play counts for the artist.</div>
+    <div class="foot">Every video plays through TikTok's official player and credits its creator.</div>
   </aside>
 
   <main class="screen" id="screen">
-    <div id="pl"><div id="yt"></div></div>
-    <div id="feed" aria-label="Songs"></div>
+    <div id="feed" aria-label="Videos"></div>
     <div class="top">
       <div class="mlogo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="url(#lg)"/><path d="M20 10v20M13 17h14" stroke="#3a2600" stroke-width="3" stroke-linecap="round"/></svg></div>
       <div class="tabs" id="tabs"></div>
-      <button class="round" id="searchBtn" aria-label="Search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
       <button class="round" id="muteBtn" aria-label="Sound"><svg class="ico" viewBox="0 0 24 24" id="muteIco"></svg></button>
     </div>
-    <div class="hint" id="hint"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Swipe up for the next song</div>
+    <button id="soundPill"><svg class="ico" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg>Tap for sound</button>
+    <div class="hint" id="hint"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Swipe up for the next one</div>
   </main>
 
   <aside class="next" id="next"></aside>
-</div>
-
-<div class="sheet" id="sheet">
-  <div class="panel">
-    <header><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search songs or artists" autocomplete="off"><button class="round" id="closeS" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-    <div class="list" id="results"></div>
-  </div>
 </div>
 <div id="toast"></div>
 
 <script>
 {
-// ===== Library: id~title~artist~genre (W Worship, G Gospel, A Afro Gospel, H Hip-Hop, P Pop, R R&B, L Latin, X Christmas)
-const RAW = "T1LRsp8qBY0~Your Way's Better~Forrest Frank~P|YJNFAaWJhp0~Hard Fought Hallelujah~Brandon Lake ft. Jelly Roll~W|ihrUIPfvTh8~In Jesus Name (God of Possible)~Katy Nichole~P|QM8jQHE5AAk~Way Maker~Sinach~A|9sE5kEnitqE~Goodness of God~CeCe Winans~G|DbxOmAsowd0~fall in love with you.~Montell Fish~R|DcO9rwqr79c~Omemma~Judikay~A|wCw-W-2Rs0k~UP!~Connor Price & Forrest Frank~H|hefLdjeclSs~That's Who I Praise~Brandon Lake~W|hNEghsp78Nc~Favour~Lawrence Oyor~A|QS04WbSnxok~Trust In God~Elevation Worship ft. Chris Brown~W|zweTWjGa3rM~No Longer Bound~Forrest Frank & Hulvey~H|V39qPqyyB2A~Praise You Anywhere~Brandon Lake~W|o7cUuVUo11c~Everyday I Need Blood of Jesus~The Kiffness x Gogo Gloriose~A|Pnv0zieWYFY~Gacumbiri~Dr. Sarah K Music~W|wSqwMszmp5s~Wena Jesu~Ayanda Ntanzi~W|Hb7NW5PsrJE~Bella Kombo Ft Zoravo~Ameniona~W|Pl2MwTBqhW0~Basuka/Ulungile~Ayanda Ntanzi~W|Lo3lAaUt12s~Church Medley~Bishop Larry Trotter & Sweet Holy Spirit~W|z_GQR2KlCoc~Work It Out~Dr. Charles G. Hayes & The Warriors~W|vrItAJG--Y8~My Soul Says Yes / I Say Yes to My Lord~Chicago Mass Choir~W|fVEsm0msfmc~Nimekuja kusema Asante~Dr. Sarah K Music~W|JIBgBMN6B4s~Ameni~Eunice Njeri~W|0JBuGfkMpgw~Mabothakga~Fisbo~W|Oa-wrQ8Q7GA~Mipango Ya Mungu~Jemimah Thiongo~W|e5Xxlbx6l64~Jesu Carry Me~Eunice Njeri~W|zOCbWOw0PPE~Alleluia~Elevation Worship, Chandler Moore & Chris Brown~W|n0FBb6hnwTo~Goodness of God~Bethel Music~W|qEvEVALLjNQ~Alive~Hillsong Young & Free~W|5KiQDoWo5t4~You Are Good~Israel Houghton~W|RZLreEKM-Dk~Kama si wewe~Kanji Mbugua~W|TtUsaD0YoZ8~Bhekani UJehova~Joyous Celebration~W|CJ2zMja5KR8~Olodumare~Joel Lwaga~W|3qUpzxNUKcg~Muda~Joel Lwaga~W|c4q1I_K7y50~Nikurejeshee~Neema Gospel Choir~W|GEAcs2B-kNc~Mighty to Save~Hillsong~W|dKQLtgWz_nw~Mdomo Uliponza~Soul Touch Band~W|CeJ5pUtfOL8~Uyikho Konke~Joyous Celebration~W|MpHE-oGvms0~Pale Ulipo~Pitson Ft Karura Voices~W|p8dzslyoj0I~Songa Mbele~Alarm Ministries~W|7cTnc4gCcfo~You Brought the Sunshine~The Clark Sisters~G|t7owFiihXgg~You Know My Name~Tasha Cobbs Leonard~W|9IJR6vPIU5k~Wash Me~The New Life Community Choir~G|bGRlEdLLhSk~Yebo Nitawale~Vestine & Dorcas~W|rA9AU9zX_og~Joy is Coming~Victor Ivyc~W|9kh08vUGhzs~Victory Is My Name~Sinach~A|rNpoDRDMfLE~We Testify~Deborah Lukalu~W|dQdfs5S6jyA~Gratitude~Brandon Lake~W|G2XtRuPfaAU~Raise A Hallelujah~Bethel Music~W|f8TkUMJtK5k~No Longer Slaves~Bethel Music~W|uHqvw5NQ69M~Worthy Of It All~CeCe Winans~W|AB-3Av8RYo8~That's My King~CeCe Winans~W|PcmqSfr1ENY~I Speak Jesus~Charity Gayle~W|dhU-Omwg2rU~Thank You Jesus For The Blood~Charity Gayle~W|Y-4NFvI5U9w~Amazing Grace (My Chains Are Gone)~Chris Tomlin~W|KBD18rsVJHk~How Great Is Our God~Chris Tomlin~W|IkHgxKemCRk~Holy Forever~Chris Tomlin~W|Sc6SSHuZvQE~Reckless Love~Cory Asbury~W|jjGMlYywK9M~Christ Be Magnified~Cody Carnes~W|x9ndiD0_qNk~Firm Foundation (He Won't)~Cody Carnes~W|EVkc7Av5rzQ~Shout to the Lord~Darlene Zschech~W|blbslHDgceY~Give Thanks~Don Moen~W|Q376chG2yDs~God Is Good All The Time~Don Moen~W|_rSWXf2Y4z0~God Will Make A Way~Don Moen~W|fKGNxBUtmo0~I Will Sing~Don Moen~W|ldXVqffKqXw~He Never Sleeps~Don Moen~W|qOD9M95_fS0~Goodbye Yesterday~Elevation Rhythm~W|sax4aTgZ9dw~Thank You Lord~Don Moen~W|rYQ5yXCc_CA~O Come To The Altar~Elevation Worship~W|0B_lnQIITxU~Do It Again~Elevation Worship~W|dy9nwe9_xzw~Oceans (Where Feet May Fail)~Hillsong UNITED~W|BoZd7ZXh9yY~Holy Spirit~Francesca Battistelli~W|LawxIZE9ePE~Same God~Elevation Worship~W|mC-zw0zCCtg~Jireh~Elevation Worship & Maverick City Music~W|uz9xKtRhpjc~Broken Vessels (Amazing Grace)~Hillsong Worship~W|mpcQjpatsyA~I Surrender~Hillsong Worship~W|dQl4izxPeNU~King Of Kings~Hillsong Worship~W|f2oxGYpuLkw~Praise~Elevation Worship~W|nQWFzMvCfLE~What A Beautiful Name~Hillsong Worship~W|m_063OI38RQ~In Christ Alone~Keith & Kristyn Getty~W|lKw6uqtGFfo~Who You Say I Am~Hillsong Worship~W|QnC7z03QkEM~The Blessing~Kari Jobe & Cody Carnes~W|sIaT8Jl2zpI~You Say~Lauren Daigle~P|LuvfMDhTyMA~Lord I Need You~Matt Maher~W|XtwIT8JjddM~10,000 Reasons~Matt Redman~W|-68_QmST37U~Promises~Maverick City Music~W|zbvvVwQcbus~Above All~Michael W. Smith~W|sP3f1_BpsF0~Breathe~Michael W. Smith~P|u-1fwZtKJSM~Living Hope~Phil Wickham~W|3rT8Re1EIQc~Who Am I~Casting Crowns~P|Z32HiCoFzlU~Build My Life~Pat Barrett~W|jThYchneZvw~Amen~for KING & COUNTRY~P|pOVrOuKVBuY~Burn The Ships~for KING & COUNTRY~P|8LvC_57vnOo~Crave~for KING & COUNTRY~P|7bi-dmilgaE~Fight On, Fighter~for KING & COUNTRY~P|Q5cPQg3oq-o~God Only Knows~for KING & COUNTRY~P|xu5HGgrskQg~Priceless~for KING & COUNTRY~P|tTpTQ4kBLxA~Blessed Be Your Name~Matt Redman~W|lA7n7TwPDmw~Joy~for KING & COUNTRY~P|N_lrrq_opng~I Can Only Imagine~MercyMe~P|_6t53HBih1I~Hosanna~Paul Baloche~W|7XLlqoBfoNg~God of Wonders~Third Day~P|zEAh_qJB2RY~In My Bag~Alex Jean~H|CykFzuxwSlg~Ebenezer~Amose~A|GfTPCc1-gtc~Way Too Good~Alex Jean & Hulvey~H|DufexyLpDwI~Kumbe kumbe~Bahati ft Mr Seed~A|-6RVdlXquuw~Jesus Will~Anita Wilson~G|51dSiO4gIG0~Are You Ready~Blanca~P|bKT_CO8dAW8~I Will Bless the Lord~Byron Cage~G|-n-IQi34-5k~Soul Food~Caleb Gordon & Red Tips~H|ZPHXL8Poku0~Never Lost~CeCe Winans~G|fd24fpsF1Qw~Believe For It~CeCe Winans~G|4Ai_19aY5TU~Days of Elijah~Charles Jenkins & Fellowship Chicago~G|Lq4PXLxTuVU~Come Jesus Come~CeCe Winans~G|Tv_s6qE0zEo~Lace Up Your Boots~Circuit Rider Music~W|HAfaTuAZh_8~Healed~Donald Lawrence~G|-HhKGiLXyto~Let The Word Do The Work~Donald Lawrence~G|bDoK6iguV10~A Little More Jesus~Erica Campbell~G|cLY-kv9d704~Drop~Forrest Frank~P|r3Z8LxmI290~We're Blessed~Fred Hammond~G|QcN8y_dmHJI~Follow You~Gloria Muliro~A|OKWkYxikygQ~Fill Me Up~Tasha Cobbs Leonard~G|h9J_YQjMJXQ~Jesus is Lord~Hulvey~H|0nGsocDs9IA~Jesus is My Help~Hezekiah Walker~G|uKUdN23FUZA~Love Like That~Hulvey, Torey D'Shaun, Alex Jean~H|UgnDKr0e07c~Still Holy~Indie Tribe, nobigdyl & Torey D'Shaun~H|wlrqHhFHlXQ~Signature~Jimmy Gait~A|50lnoqyrXfs~Pages Za bible~Juliani~A|dwt3ybG7ySA~The Chant~Jackie Hill Perry~H|sPRHtv3jTG8~Uninvited~Jon Keith~H|Dh0nCFxy5_4~Glory 2 Glory~KB~H|4Y3-6o-vAgg~Holiday~Kambua ft Jimmy Gait~A|9nWdhvotFoY~Away~KB & Limoblaze~H|tv0bWtOfRLg~We Still Believe~KB~H|22tIFE4I-SQ~Holy Hips~Kijan Boone~H|sn8DvL4Aq9M~Brighter Day~Kirk Franklin~G|BA5p7zeWPI0~Gonna Be A Lovely Day~Kirk Franklin~G|UAfkqWBPx5o~A God Like You~Kirk Franklin~G|qGGKkBqV9NY~He Reigns / Awesome God~Kirk Franklin~G|AU9VZ-MblUo~Hosanna~Kirk Franklin~G|3aD8OK07iIY~Love Theory~Kirk Franklin~G|bq0ahYN1_LQ~Looking for You~Kirk Franklin~G|fgHzsY9J0go~Before I Die~Kirk Franklin~G|Hfdh2CzvnJg~Revolution~Kirk Franklin~G|G7dbKMur5-g~Stomp~Kirk Franklin~G|Z8SPwT3nQZ8~Smile~Kirk Franklin~G|6gLE7MicPqg~Mh baba~Kris Erroh~G|jsw64h7aLac~In the Sanctuary~Kurt Carr~G|EACoIEbIEU8~Brick for Brick~Lecrae & Meezo!~H|YNqo4Un2uZI~It Is Well~Kristene DiMarco~W|_OZ5slPSk2E~Melodies From Heaven~Kirk Franklin & The Family~G|jKaSmqce7_g~Why~Kirk Franklin ft. Stevie Wonder~G|3liK_EJ9neo~Could've Been~Kirk Franklin, J Moss & Tye Tribbett~G|s3sk71ffTpo~Set Me Free~Lecrae & YK Osiris~H|7oqVEi2Hkcw~ESE~Limoblaze~A|yxLnQpVWmzI~Tosheka~M.O.G~A|yMYSqVtOGVg~Joy~Marizu~A|-L0imXR5lOM~Attention~Limoblaze~A|s_xrt0copzs~No Greater Love~Marizu~A|aL5gmbtAJ08~God Did It~Limoblaze~A|oaoC5vDlJ48~Blessed~Limoblaze~A|xH4WIf-nERU~Glorious~Martha Munizzi~G|ADGnIi9KrLQ~Go Get It~Mary Mary~G|RmG-8dK5kQg~Mwema~Mercy Masika~A|OOVgDU5OunY~Glory Fall~Mezzo ft. 1K Phew~H|V7eZD3TKn_M~Shackles (Praise You)~Mary Mary~G|p-baoSWy8jY~Walking~Mary Mary~G|agxi8cei9h8~God in Me~Mary Mary ft. Kierra Sheard~G|2MZxf-lQD-o~Say Yes~Michelle Williams ft. Beyoncé & Kelly Rowland~G|TeWHQF7J5kg~Papa God~MOG ft Mr Seed~A|lw0-n4EIVxQ~Wonderful Wonder~Nathaniel Bassey~A|89yeZ83tv80~Kingdom~MTM Isaiah~G|LrIoGg3TL-A~This Means War~Charles Jenkins & Fellowship Chicago~G|OcVVVT-TT-s~I Really Love~Norman Hutchins~G|PdS8bEhwN8k~Lingala ya Yesu~Pitson~A|s0hYKcZxdeI~Savior~Saint James~H|frtZ4XfoXxM~I Know Who I Am~Sinach~A|EpUW0b1UmIA~Count Your Blessings~Sunday Service Choir~G|kWM0FQC76k0~Follow Me~Sunday Service Choir~G|CS8ZjDAhzrE~Moto~Size 8~A|DYEb2KpWZBo~Already Good~Tasha Cobbs Leonard~G|Ev5ysmfztC8~Thank You~BeBe Winans~G|9wUgVGWM1ww~Put a Praise on It~Tasha Cobbs Leonard ft. Kierra Sheard~G|xDwiEMH1KIc~The Best is Yet to Come~Donald Lawrence~G|hH_ijfKFfY4~Livin'~The Clark Sisters~G|vECHL8A8lNg~Pariwo~Prinx Emmanuel~A|2BK34SGSI9Y~Ifunanya~Prinx Emmanuel ft. Limoblaze~A|MdHC8kwDgY8~Looking 4 Love~Torey D'Shaun~H|R15PhWJpd0g~Long as I Got King Jesus~Vickie Winans~G|ViIamsOZ2Z8~Victory~Tye Tribbett & G.A.~G|kOa10F8YkgI~He Turned It~Tye Tribbett~G|ptrJ49ZB3LY~Through Yo Speakers~Tylan1k~H|iJCV_2H9xD0~Way Maker~Leeland~W|U3iVKUA2m4A~Fanya~Willy Paul~A|hRkkLKZEaTo~Tam Tam~Willy Paul ft Size 8~A|S0tX_ctp0Gs~We Fall Down~Donnie McClurkin~G|n_L77bD5WYg~No Weapon~Fred Hammond~G|fGrgoH9O1OE~He Wants It All~Forever Jones~G|UuuZMg6NVeA~Every Praise~Hezekiah Walker~G|GDqvZev-Zps~You Love Me (Best of My Love)~Anita Wilson~G|KBedUeSnwj4~Souled Out~Hezekiah Walker~G|rHf6b8LUYCw~Hello Fear~Kirk Franklin~G|I66SDeRQSJ4~Imagine Me~Kirk Franklin~G|AFJUkfbn_Wo~Praise Him In Advance~Marvin Sapp~G|mV6LsR2jCjs~Best in Me~Marvin Sapp~G|XvV9p-wU4hk~Take Me to The King~Tamela Mann~G|TWrGjzBheno~Never Would Have Made It~Marvin Sapp~G|ucY6NwQTI3M~Break Every Chain~Tasha Cobbs Leonard~G|d7Gs7m8viAA~Trust In You~A'SHA~R|WiChRFPFmXg~Follow You~Alia Lara~R|4xoV5QgPOLI~Fill Me Up~CèJae~R|sMT04TwKp0g~FALL DOWN~Bridge Music & Reggie Dartey~R|46R6_CVLz58~OVER~Bridge Music & Reggie Dartey~R|YC7c_dJQY9U~Love Is~CèJae~R|qwzd4IA5akc~More Than Enough~CèJae~R|OrnZCx859tg~Know that You Are Loved~Cleo Sol~R|JpinrZVzeF0~STAY~indie tribe, nobigdyl. & Jon Keith~H|zPomkU29JtU~WATERWALKIN~Kodoku & Hulvey~H|NAZJXGtdN_E~Reason~Cleo Sol~R|g5Ai4mokY3o~Run To You~Kalin Jones ft. CèJae~R|GBV_i91Bmw8~I Am Loved~Franchesca~R|br8H-U-vXhw~GPS~Lee Vasi~R|erwmJaoljoU~Never Let Me Go~Lee Vasi~R|JuhQKlSX-go~Faithful Love~Madison Ryann Ward~R|KgrzwuYa4wM~Elohim~Sondae~R|9WfoNB7Ze-8~Fly~Sondae~R|ep5DS3-rX7A~Fly Away~Sondae~R|EwAGHB3eBdU~Morning Messenger~Madison Ryann Ward & gio.~R|PaPVzstuw1k~Glimpse of Heaven~Sondae~R|lslshwaABVA~Grace~Saint James~R|fPZ7gHUvTzA~I Would Rather Have Jesus~Sondae~R|YjZpGxfjHw8~Holy Essence~Sondae~R|ZpWBgDUSpNY~Take Over Me~Sondae~R|DNIfTyE6yzU~Air I Breathe~Sondae & Isabelle Brown~R|zwnlGUU2trU~Strawberry Worship~Uninvtd~R|bNnKx37gzrI~Kingdom~Alia Lara~H|8JQ7El6Wg6k~Worthy~Blanca~P|aOj4iw-oox0~Proof~Aaron Cole, Terrian & Limoblaze~H|v0RmisSm7aY~Live & Move~Aaron Cole~H|VGnQpoq4XE8~On Me~Don Ready~H|OcuGl41rgcI~2 Serious~Don Ready & Yung Kriss~H|FeCTDylIFhg~So Fine~Don Ready & Yung Kriss~H|jIESviaa46E~Miracles~Hulvey~H|j-RbZ525_xA~Another Blessing~Jor'Dan Armstrong~H|XG3ru8C2cLc~My God~Jor'Dan Armstrong~H|F7Lwwk-Z3mw~Sunday~Koryn Hawthorne~G|O5hhMEzCfd4~Good Lord~Lecrae & Andy Mineo~H|C_rjNGjckUc~Jireh~Limoblaze, Lecrae & Happi~A|3XuhuXiQxZg~No Greater Love~Limoblaze & Joe L Barnes~A|8uL_4Glc4Zo~Hands on Me~Mike Teezy ft. Jekalyn Carr~H|zWLqiip-468~No Stressin'~Miles Minnick~H|dRiG4ITp9Yg~God Ain't Done~Miles Minnick & Sam Rivera~H|GYEyYAG3TQM~Lord & Savior~Sam Rivera & Limoblaze~H|FmUwEYoCG-k~Temporary~Sire~H|xsSlTg0DeIs~Church House Trap House~1K Phew~H|MxMDDzKRPFE~We Alright~Sire & Sefa M~H|QqMGirK1y8Q~War~1K Phew~H|QYHhjjWsAQM~This Year~Sire~H|z5tvpE4K84c~LOOK~Aable~H|D20h6IhKis8~Let Go, Let God~1K Phew, Hulvey & KB~H|NIV17nQlBlA~Circle Of Life~Aha Gazelle~H|Cxpzw9HkLKY~Move It!~1K Phew & Forrest Frank~H|1jQQaByoFO4~Real Me~Aha Gazelle~H|WzBF4SzeAmc~Still Saucy~Aha Gazelle~H|2spfhkuiUPQ~I Need Faith~Alex Jean~H|aV7dRYBkV40~Made 4 This~Alex Jean~H|LlN92nUWy_o~Carry the Word~Alex Jean~H|ma-BQCMpURo~Stand Firm, You'll Win~Alex Jean~H|EdZWMKxJpDc~I Got That~Anthony Brown~G|OTC5Fk1yOWs~Bible On Me~Caleb Gordon~H|k_BYc44GPQI~Cheeseburger~Caleb Gordon~H|-04Xa9tEY8U~Child Of God~Caleb Gordon~H|2WxYXrTA-ag~I'm Back~Caleb Gordon~H|nk-FkIk__B0~Hermeneutics~Caleb Gordon~H|csYBBPJqNJU~Keep It 100~Caleb Gordon~H|118CqQydDSs~You Can't Cancel Me~Caleb Gordon~H|Jz4anNqCJAc~Rocky Road~Caleb Gordon~H|2uVFlMJ5wP0~I KNOW~DC3~H|sXYWIXKyyIg~Fly Away~Forrest Frank~P|6JQjIswxfw4~Ten Toes~Dro~H|o3ETVqqSXTc~GOD IS GOOD~Forrest Frank & Caleb Gordon~H|xH1L-RxuL50~ALL I NEED~Forrest Frank & Hulvey~H|OMj2Lgq_Dtw~Dangerous~Don Ready~H|uvbcjoC5Uc4~Bring Heaven Down~Hulvey~H|yMVYEzLqHK0~True~Hulvey~H|-_0aCkw5NMQ~Rain On Me~Hulvey~H|VqBT2JM2FRI~NO MATTER WHAT~indie tribe.~H|6OaRQpxTO5U~Pick It Up~Jackie Hill Perry~H|nOnw4hWf2Xo~GODS HAND~Jon Keith~H|cFmwWWcWwBA~Christ Is Lord~Jx.Zero~H|bLU_nyzD2j4~Flowers~Joshua Luke Smith & Madison Ryann Ward~H|6vOhOA_Gknk~DONT FORGET~Jon Keith & Miles Minnick~H|Ojv4Q26nvVw~Let it Reign~KB~H|sfb2KA3J9b8~Okay Okay~Jx.Zero~H|qEZUSDKYDDE~Got A Reason~KB & nobigdyl.~H|4-F9i5uNxho~King Jesus~KB & nobigdyl.~H|8xv9HIX3t5E~Deliver Me~Kijan Boone~H|gPUENbTGDbs~Walk~Lecrae & Hulvey~H|lRpDVYG15qM~Jesus Saves~Kijan Boone~H|oWLbPuQCyr8~CLUB~Miles Minnick & Jon Keith~H|09M0e2SXnCo~Blessings~MTM Isaiah~H|pduaJ56UpKU~The Method~Miles Minnick, Lecrae & E-40~H|gEyrrBNS7Rk~God Is Love~MTM Isaiah~H|3vK52rAV5o0~art of war~nobigdyl.~H|nbUwjtIF85k~Since I've Been Gone~nobigdyl.~H|mKGK9zY75lY~Pick It Up~Red Tips~H|IT-cQ0ZvufY~Gave It All~Red Tips~H|IFwBbKBn-6Q~Regular Degular~Red Tips~H|yubdlEvE9bY~Regular~Andy Mineo~H|Qp8RyRAIO_0~REIGN DOWN~Scootie Wop~H|IU3zTn-S0d0~SIGN~Saint James~H|aFo4yJ4Y1ec~Spin Back!~Scootie Wop~H|7ZrkqQwOB6U~No Weapon~Scootie Wop, Lecrae & Fred Hammond~H|dUVs5Ocou8I~Oowee~Torey D'Shaun~H|eCbRbgMLGtg~SEVEN ELEVEN~Swaizy~H|1uP3JQBoQNA~SWIVEL~Swaizy & Hulvey~H|d1LhV9p53vc~4 The Stars~Ty Brasel~H|6EtPgyeAh28~Destiny~Ty Brasel~H|cPfnPv5Pld8~All I Got~Ty Brasel~H|-G-4dlKwPug~Praying Hands~Ty Brasel~H|OUvpnrjWEd0~Your Love~Ty Brasel~H|e2ZmqAIDgS0~Through The Fire~Ty Brasel~H|xSE6SuxG2y0~One of One~Tylan1k~H|iR5nzBrrQKw~SHINING~Ty Brasel & Aha Gazelle~H|pr3SkE9RJMA~AWESOME SAUCE~Vennisay~H|0Ay-7V7NM18~Who You Know~Derek Minor~H|GXbfs6pekKw~Wings On Me~Big Breeze~H|0dLJ2zkStUQ~Hold On Me~CalledOut Music~A|52ow999r9ns~Greatest~CalledOut Music~A|QglhoVz5ank~Give Me Chance~Bidemi Olaoba ft. Mercy Chinwo~A|0OGlbFwZO7o~Coming to Pass~CalledOut Music~A|Jv_4BfyH7Dg~He Shall Reign~CalledOut Music~A|PO34zHiELrQ~Day By Day~CalledOut Music~A|o7ixl9Du700~Never Die Gang~CalledOut Music ft. Guvna B~A|fR5Da6PRXeg~Take Over~CalledOut Music~A|nXIYJzfeRVk~Control~Becca Folkes & CalledOut Music~A|X9U0Wjl8fbE~Never Leave Me~CalledOut Music & Dena Mwana~A|ZJkrVDewPBI~Na God I Dey Praise~Chioma Jesus~A|a6kAbZuDIdA~Miracle No Dey Tire Jesus~Chizie & Moses Bliss~A|WtQGRE3vt5w~Oga Di Mma~CalledOut Music~A|ylFR9VqLMYg~Victory~Eben~A|-2zbK7jnHXg~Oil on My Head~Eben x Mercy Chinwo~A|gBYfPJpLlA4~Thank God I Made It~Frank Edwards~A|dkPClcO4Whw~No Turning Back~Gaise Baba & Lawrence Oyor~A|fXOdY-iAK2s~Nina Siri~Israel Mbonyi~A|kKPO4R29G5M~E Ti Tobi To~EmmaOMG~A|YiNX0iSkNMk~Dance Anyhow~Judikay~A|lwj2Krjdup8~Joy Overflow~Joepraize~A|3u18dlM4Nx4~Jugular Jugular~Lawrence Oyor ft. Greatman Takit~A|18u1uc-ueLs~Glory Glory~Lume Afro~A|udCZBcg7q58~BIG GOD~Marizu~A|hYs5-ZDIc1Y~Believe~Marizu~A|lMBAwJrHZeY~Reason~Marizu~A|ttmtM9zGIao~Masterpiece~Marizu~A|rDYRMoYfAdE~From The Clay~Marizu & Limoblaze~A|gkGUMY2HxWw~Abba~Marizu~A|oE8BMhFP7eo~We Move~Mercy Chinwo~A|Ha1_FD-Qj5o~When You Say A Thing~Mercy Chinwo~A|q15mAE5Pf4w~With My Name~Moses Bliss~A|j6j5LTVIx9w~Too Many Reasons~Mercy Chinwo ft. Chioma Jesus~A|7ntFRBXuk98~Kgoši Ya Rena~Mmatema~A|nB9OfQwOlcM~Wonder~Mercy Chinwo~A|SuQWzw2qcmo~Bigger Everyday~Moses Bliss~A|33NC1mkYC1w~Unending Joy~Moses Bliss ft. Greatman Takit~A|cTbLb68tH10~Doing Of The Lord~Moses Bliss ft. Nathaniel Bassey~A|aCYxUsezEv0~Everyday~Moses Bliss ft. Victor Thompson~A|5ZfX0N-d-60~E Dey Flow~Moses Bliss & Festizie~A|7vN1C68q3Yk~Idi Ebube~Preye Odede~A|CqjdMdNWJ4Q~Jesus Iye~Nathaniel Bassey~A|cp5OKda2YqE~Yahweh Sabaoth~Oba Reengy~A|Jx84DLwIII4~Imela~Nathaniel Bassey~A|EtDEGacPlJM~God No Go Shame Us~Prinx Emmanuel~A|Ct3k7rgKxJU~El Roi~Prinx Emmanuel~A|6cT9U1RAVQs~Promise Keeper~Sound Of Salem~A|_HUJEIKYqug~Onaga~Tim Godfrey ft. JJ Hairston~A|odV15R0uVCU~Evidence~Tim Godfrey x Moses Bliss~A|M-ps7Yxgubg~Big God~Tim Godfrey~A|0N8jWaBQUuA~Tobechukwu~Nathaniel Bassey & Mercy Chinwo~A|2u08HbxWnuc~Oluwatosin~Tkeyz & Stevehills~A|a276pMl4udQ~B'Ola~Sunmisola Agbebi~A|awexlghI7gM~Excess Love~Mercy Chinwo~A|Z-ln__MWpKA~Ekwueme~Prospa Ochimana~A|AqH7qLLxSE4~No tiene prisa~Alex Campos~L|3uUJCvdbH3k~Como Dijiste~Christine D'Clario~L|OR93QE9yvZk~Dios creó~Alex Campos~L|PR8R2aRhyo4~Dios de Maravillas~Christine D'Clario~L|2FZUY5SsQUI~Gloria en lo Alto~Christine D'Clario~L|q9O82hAbWyY~La Niña de tus Ojos~Daniel Calveti~L|dr_8h2aILNU~Alaba a Dios~Danny Berrios~L|am08fxqIoT0~Grano de Mostaza~Lucho Dee Jay~L|xFGvjD-tU5E~Te Alabaré mi Buen Jesús~Danilo Montero~L|b_rocyIARIo~Yeshua~Generación 12~L|6gO9rCFJ1wk~Preciosa Sangre~Marco Barrientos & Julio Melgar~L|za6XoExXpt4~Digno~Marco Barrientos~L|293gijclXBA~La Sunamita~Montesanto~L|CuMEoGYMIF4~Espíritu Santo~Redimi2~L|ugtyvRCTNkY~Dios de Pactos~Marcos Witt~L|CSd-I2LUGv0~Renuévame~Marcos Witt~L|4dB5PIdHoVY~Tu fidelidad~Marcos Witt~L|I_iTrVPbv4Q~Nadie Como Tú~Alex Zurdo~L|k5VVck9ihUs~Tú Estás Aquí~Jesús Adrián Romero & Marcela Gándara~L|lJfIiMUbVeQ~Te Amo Más Que A Mi Misma Vida~Rojo~L|9sPx3XzJJsM~Vine a adorarte~Marcela Gándara~L|ocPPZvJ8kwM~Inexplicable~Denicher Pol~L|xkcpv1BNT4M~Break Free~Hillsong~W|yAJnHGoo44E~One Way~Hillsong~W|3glYEDzSyok~My Redeemer Lives~Hillsong Worship~W|OD4tB1o6YLw~The Heart of Worship~Matt Redman~W|wtD9HSxaMKU~You Never Let Go~Matt Redman~W|v9nZR754QSM~You Are God Alone~Phillips, Craig & Dean~W|K82i3s-kIHw~Open the Eyes of My Heart~Paul Baloche~W|Wm0O_1Xqn5o~Nothing Is Impossible~Planetshakers~W|YNd-PbVhnvA~See A Victory~Elevation Worship~W|KwX1f2gYKZ4~Graves Into Gardens~Elevation Worship~W|qtvQNzPHn-w~Battle Belongs~Phil Wickham~W|nPDzQyk76PQ~This Is Our God~Phil Wickham~W|h8uKldEUrPE~House of the Lord~Phil Wickham~W|Ao9KbwxXI8A~Yahweh Will Manifest~Oasis Ministry~W|Viiw6tGimHo~Million Little Miracles~Elevation Worship & Maverick City~W|NRz9PGk6U2U~Wait On You~Elevation Worship & Maverick City~W|OXsxw1fRHMA~Talking To Jesus~Elevation Worship & Maverick City ft. Brandon Lake~W|a6Ti41hJ5fQ~Count Em~Brandon Lake~W|OxT3RObELfE~Child of God~Forrest Frank~P|pPo4wuQolTQ~Jesus Is Coming Back~Jordan Feliz~P|xPpEOUVpxrM~Lift Your Head Weary Sinner~Crowder~P|FhpOA7YvmSI~Love Me Like I Am~for KING & COUNTRY ft. Jordin Sparks~P|Uc_HxKMKB_E~Good Day~Forrest Frank~P|vrWdkziEuyA~Truth I'm Standing On~Leanna Crawford~P|oOx_gUY4bQY~I Believe~Phil Wickham~W|A42LnRppG1c~Jesus Paid It All~Forrest Frank & Josiah Queen~P|Ov9Ls4npIrc~Made For More~Josh Baldwin~W|FW5o2uBeMWQ~My Jesus~Anne Wilson~P|3B3hC706X90~The Prodigal~Josiah Queen~P|-XZCf_wquuw~Praying Woman~Anne Wilson ft. Lainey Wilson~P|gYR0xP1j4PY~Rescue~Lauren Daigle~P|l0xhhG1Hyos~Holy Water~We The Kingdom~W|f0Lgnddy12c~God So Loved~We The Kingdom~W|c24En0r-lXg~Same Hands~Chris Tomlin~W|wfR6XLXRNy0~Thank God I Do~Lauren Daigle~P|gbQ6Lfh5L14~Known~Tauren Wells~P|p4rRCjrAyCs~Hills and Valleys~Tauren Wells~P|gWbaywwVSi0~Yahweh Flow~Tye Tribbett~G|QBO7JEdmBGk~Victory Belongs To Jesus~Todd Dulaney~G|fHQtr8LZKj8~God Will Work It Out~Naomi Raine~G|zwvSKPOaQVg~Joyful~Dante Bowe~G|KdP_zrqcqiA~Breathe On It~Tauren Wells~P|BOK8F9caDic~Champion~Dante Bowe~G|f7AnVhGC_aA~Worthy~CeCe Winans~G|Wy-hJ0V7v2U~Church~Tasha Cobbs Leonard & John Legend~G|xzG4OOCoG2Y~O Come All Ye Faithful~Hillsong Worship~X|ifCWN5pJGIE~Mary, Did You Know?~Pentatonix~X|l1zHFT4zsa8~Joy to the World~Whitney Houston~X|NzEX3QMuVPM~Little Drummer Boy~for KING & COUNTRY~X|1yPhAKvQNNE~O Holy Night~Lauren Daigle~X|BIjEo8Y_F1M~Prepare Him Room~Sovereign Grace Music~X|QJsC0Xr7lq8~Hark the Herald Angels Sing~Pentatonix~X|F5inx7-41W0~Go Tell It On The Mountain~CeCe Winans~X|SkvYR4BcHYc~O Come O Come Emmanuel~for KING & COUNTRY~X|Qf6OoAZbAQg~Born Is The King~Hillsong Worship~X|aDpsZHN-Y_w~Glory In The Highest~Chris Tomlin~X|5Vwu-t7QRaE~Noel~Chris Tomlin & Lauren Daigle~X|hPCyMkDxh0M~Jesus Oh What A Wonderful Child~Mariah Carey~X|MtOi0IP0DCo~Emmanuel God With Us~Maverick City Music~X|gOvn4KnTjMg~Gloria~Kirk Franklin~X|mdC-Z9KW2HU~What Child Is This~Jordin Sparks~X|_cLhaZIBSpo~Light of the World~Lauren Daigle~X|PRlv6tSiqh0~Do You Hear What I Hear~Whitney Houston~X";
-const HOT = new Set("T1LRsp8qBY0,YJNFAaWJhp0,ihrUIPfvTh8,QM8jQHE5AAk,9sE5kEnitqE,DbxOmAsowd0,DcO9rwqr79c,wCw-W-2Rs0k,hefLdjeclSs,hNEghsp78Nc,QS04WbSnxok,zweTWjGa3rM,V39qPqyyB2A,o7cUuVUo11c,dQdfs5S6jyA,f2oxGYpuLkw,mC-zw0zCCtg,IkHgxKemCRk,x9ndiD0_qNk,Uc_HxKMKB_E,LawxIZE9ePE,G2XtRuPfaAU,Sc6SSHuZvQE,0N8jWaBQUuA,a276pMl4udQ,A42LnRppG1c,-XZCf_wquuw,FW5o2uBeMWQ,OxT3RObELfE,Viiw6tGimHo,KwX1f2gYKZ4".split(","));
-const G = {W:"Worship",G:"Gospel",A:"Afro Gospel",H:"Hip-Hop",P:"Pop",R:"R&B",L:"Latin",X:"Christmas"};
-const SONGS = RAW.split("|").map(r=>{const [id,t,a,g]=r.split("~");return {id,t,a,g:G[g]||"Gospel",hot:HOT.has(id)}});
-const BY = new Map(SONGS.map(s=>[s.id,s]));
-const TABS = [["foryou","For You"],["trending","Trending"],["Worship","Worship"],["Gospel","Gospel"],["Afro Gospel","Afro"],["Hip-Hop","Hip-Hop"],["R&B","R&B"],["Pop","Pop"],["Latin","Latin"],["Christmas","Christmas"],["liked","Liked"]];
+// ===== Library: TikTok videos by category. Line format: CODE|creator~videoId|creator~videoId...
+const RAW = "D|hiforrestt~7505247330300366123|findinggracetoshine~7598758536482442551|britini_dangelo~7625350588737309982|juliehaneline~7499645581653003551|angelamartin589~7524864584365198623|duval_unit~7705276691257494797|nickbatson82~7712735330889174303|hiforrestt~7489594393041734958|cocoa.thecavoodle~7623971862460042504|officialnickkosir~7491509568896339230|elizabethtackitt0~7625471703124102414|itscalvinbriggs~7663283293873294606|iamjeremiahmurrill~7502852247013969195|hanelinetwins~7490047042614611231|forevaaa_kloie~7581184793056906551|davidmyers~7714438292040600862|beatboss_1~7680135372315086102|biblewithdaniel~7626384834167835917|mannliketj~7497340188604222762|destinyjanaya~7594842443577560353|alisworld8888~7706017044176669966|lostandfoundmusicc~7673917862968397087|dance4christt~7699974621906439455|dr.c_new.connections~7708146961248963870|skirticon777~7706272181461830920|dance4christt~7705563309692456223|2hectors~7623609914279136525|dance4christt~7689998391526313247|aseda.__~7662116832333057301|dance4christt~7698835454732340511|dinahland_~7633143917160041759|thatgirlmaddijane~7696178721870368013|thatgirlmaddijane~7708885349963009293|dance4christt~7701064918627323166|2hectors~7668039493911350541|dancewithkate_~7706660023841148191|livewellwithtia~7086162831707606278|levitwins~7713369209228610847|y4c_crew~7714305447041207560|hectronic_~7653077376443682070|el_shaddai_band~7713070497084312846|_iamint~7621801634120617236|onedaykidsafrika~7683533979995098398|theviclucas~7672383121261727006|ella.apieffa~7713687893973257492|fatheredbygod~7665802919911886088|yofavchurchboy~7693755946765471007|vivi.mdxx~7669850490632408343|seth_juma~7703626301030026514|dorcasimpraimtv~7705825235454446861|bafilionaire~7235571468073979138|skirticon777~7699579914344844562|spac_church~7523921125546544440|eveon~7583832034318077197|minakyei5~7713882736712305928|jslgcc.sto.tomas~7680067154468752660|kerriannette~7694799981756173599|nyaata26~7706559294266723605|fellowship_believers~7705838658888142100|asitisministries704~7579048929505922335|2heem.axii~7675591884726684941|daporchabrisco~7713728878484720910|risingpraisegeneration1~7706218494710254855|naturealbeauteasellc~7668735366542724365|daudreasmith~7690377662270803214|jessenamoore2~7578359592472694029|keyqueen_~7665488406050393357|tkdiaries2016~7690314119840271647|mmccraleigh~7707703729448897805|itsgrace134~7708522860838391054|dance4christt~7707064432312061215|jessenamoore2~7579822655499423031|onyourkneesministries~7709577425339911455|arbs_sisters~7711521535806197000|flowfitlife~7639426607026900237|lin.d.official~7670291694813728022|livewellwithtia~7096569085193932038|madeleine.quinn~7622726691219082526|odellthefifth~7660717089220513038|4wsophiee~7632367239739559201|arbs_sisters~7711064552514948370|flowfitlife~7685816346898107662|jica.lorraine~7710810128106229005|its_akapelli~7706032025765039412|yve.eliana~7705127596626890004|jslgcc.sto.tomas~7708601611651779860|ladykspeaksthetruth~7644648646222433550|jefferss.__~7704038772467305780|phikim_tv05~7705762908180876562|grind_time.tv~7595431202740260109|centralyouth.hype~7617986541607980319|kaelynzzzz~7705701665516670209|dailystrengthhub1~7621975230537420062|pbennett35~7698105128934591774|hiforrestfrankfanpage~7527751920992193806|howelllujah~7405943246406323487|hiforrestt~7444589705338899755|hiforrestfrankfanpage~7520687749251304718|hiforrestt~7497500930913439018|withjessoutside~7560444807768821022|caitlinedgarr_~7627366588399865095|katy.jesus.follow~7703726759614696735|antbearz~7608107744150736142|forrestfrankfp~7511390078564994327|cristypitts~7614345890647543053|britneyschristianlife~7713265351638715662|jrp0323~7489846251022798122|life.with.katy~7573482972649721102|hiforrestfrankfanpage~7490786082594770222#L|cardiosole~7666942777015520543|_kmoney2000~7597602387150376222|domin8withdom~7656976940217142542|melo4realz~7656636137070447885|tiffaniburrell~7594144405624343839|lil_tj901~7698412858505202974|karina.kappuccina~7633195770241387789|jermariusevans~7643552014101712141|704soul~7688910213293886750|willdream21~7705569135429684510|mskiya87~7643616436480412942|mskiya87~7705804469044284686|_kendolldior~7662013268386499853|itskiramcl~7642115549438266638|ysgodchristianlounge~7696496019147640094|kingdomtrendsetters~7682581769098497294|kennlynn_official~7662132090607095070|flowfitlife~7697796502017625357|jacijo_1_~7685403283111922975|god.made.me.wild~7688174299441630495|worshipflowtk~7708737859028520205|lydie_lit~7708983037966486814|kennlynn_official~7617916581372284190|skyeraeee~7701501541718510878|kennlynn_official~7596060032676941087#G|theruthwhitmore~7708462376307281183|kbopgirls~7688168646329339167|nadine.mann8~7635515686986583310|vivi.mdxx~7706614126394526998|rebirthgenofficial~7711449958167285012|chukwuuu~7697336964911090957|j_deniece~7634214023415860493|cochurchco~7711559961188388109|flametwinzz~7674482411647864077|kyybucks_~7698965492316294431|carolai377~7624150138784632077|hopeawaits~7626662970134629645|ko.paul94~7621705755376241933|blessedbooster~7670713234151804181|mvaz35~7698017312389057822|_therhythms~7529781145303633157|forgiven_so_i_dance~7654420014161825054|annasp03~7670144073981824277|firecommunity~6945819251974458625|carydcox~7704119382175141151|geethika.com~7704712539598294290|karaeshdanceministry~7690340839255444749|carolai377~7712511461439884558|marebear57~7680818502877400351|ignitethefire2023~7164833296784870699|ekklesia.ww~7671436123444382989|ewctoronto~7625737623264611605|waymaker.bangers~7705908769917652237|nextgendanceministry~7317934029787892998|jireh.dance.acade~7695192267685956895|jireh.dance.acade~7675710821669834015|jireh.dance.acade~7672448948384075038|jireh.dance.acade~7671729496122330382|jireh.dance.acade~7670011624786283807|jireh.dance.acade~7668770118935072013|jireh.dance.acade~7668002870121303326|alicdanceministry~7128300573530606854|alicdanceministry~7146510667607035142|starleslie24~7634386591728798990|jireh.dance.acade~7634976790003354910|cassandrapappywerks~7558705444387163423|kiyahsmind~7549248741170089246|ghxtogo~7703211517965028628|sharmekaaa~7714091077841521933|alicdanceministry~7140547963713113349|ghxtogo~7703266244836855060|akena_ken~7146089111181413637|gospel_mannequin_~7150706989256019205|adoratriceduseigneur~7155654247827229994|walkerwayproductions7~7631481699511160077|almightyimperium~7701983502618742030|graceofgodrc~7621238199817358614#H|corrinaroppo~7262498908339834154|rawbertyu~7194634301990866218|safloridayouth~7342587130960530730|maverickcitymusic~7280219755670441262|move_marikina~7357683932076248326|bd_ministries~7214255261203189034|twc.dayton~7516727099307101483|kyliegailey~7244965110966471979|joeyroppo~7324451727023885598|joeyroppo~7613802910182411551|areteofficialdvo~7282322720736496901|danceworshipcompany~7198688415947263274|shiannawrighttt~7381241135466843435|2hectors~7359366116415720747|maverickcitymusic~7264434815410113835|bd_ministries~7213937148125334827|worshipwerk~7690242583200615693|2hectors~7607929740422286605|modernragspodcast~7712221600602508557|mottarafael_~7256904208346041605|mark_e_04~7583140770115325214|joyfuelfitness~7569007300623584542|crossoverdance_~7590073941897596191|ftkdancers~7712532763856882951|michellenmorast~7633498910589324557|worshipwerk~7710708260684287246|lauraseidelmann~7709343699053858079|ftkdancers~7633223153665232149|lauraseidelmann~7708608786096868639|worshipwerk~7701010014978280718|_serenalynnn~7704446734696566030#W|worshipwerk~7695771195492420878|britneeefaith~7647646600742948109|worship.sessionz~7609341995013688590|laceupcardiodance~7667026904297327902|worshipwerk~7708816882316414222|cjandfriendschannel~7639044154370084126|jslgcc.sto.tomas~7648634370462436628|laceupcardiodance~7662116932467936542|worshipwerk~7696597329394126094|shekinahh.glory~7697364591659011359|lydia.ni8~7701638963047484686|_therhythms~7635870959378910471|_therhythms~7701570367105682696|_machol_~7631804750509444360|praise.movers~7655019421806726420|celestestudio_id~7705738897380199686|blessedbooster~7638443969227099413|rocketrcc~7485316093976841477|cjandfriendschannel~7351482224912469294|katiabogun~7675941329192373517|kennlynn_official~7704341698817608991|bpddance~7304944954370018565|zman8885~7703968357501963534|yossxascencio~7433518576889351455|blessedbooster~7634178856198753556|stephenscottiii~7675504353666551053|tanglegrove~7623912106198420749|jenafallonmusic~7624190207046274318|sierra.liberty~7482915544186866974|musiclovinggal~7635496491221634335|laneyafulmer~7617882794504506637|itssamdawson~7663502174562946317|sayyestosomewhere~7352282928724004142|thatnursedani~7615104155304234254|tbn_official~7552636675696971039|swift_drummer~7682833911314976014|bray.loves.to.sing~7707416543260445982|cup.of.grace81~7708116200936574238|connor.essegian~7627900368046820639|brandonlakemusic~7567776632681925902|brandonlakemusic~7495578817562414366|brandonlakemusic~7563318234078874911|kellyclarksonshow~7597201420164680974|brandonlakemusic~7606099221757938974|dannymusicdude15~7451550149853334830|sayyestosomewhere~7445098438322064670|brandonlakemusic~7561221809341844750|brandonlakemusic~7479612610183400750|tbn_official~7667576746933226782|xolela.gospel.playlist~7707041806227213620|amonietok~7371209589003455787|jukebox.gospel~7301717608322157857|cecewinansofficial~7684278103908076814|kloveradio~7642406620231732493#C|lostandfoundmusicc~7680226668161535262|hiforrestt~7634202977766591757|reagan_james_broome~7613476363143564574|odellthefifth~7705180131706277133|chrissynutter~7705944898783939854|worshipwerk~7706990256582577438|worshipwerk~7641378189297601805|marti_parti307~7705238189987908895|shoutinginchurch~7687559548374109470|shaythebarber~7712689040784362782|laceupcardiodance~7635860651931340063|shoutinginchurch~7678177839371406623|followingblaze~7703015238622285070|created2praise~7647727577519426830|frankdux198000~7681482178810694926|church.dancer5~7682503876989357332|graceplace.church~7714612634502434061|tjulious~7661113189098130719|luhhchristiann~7689924602423676190|itsmemykela~7493189035809213742|730wavy~7711510127785823501|biblewithdaniel~7708817790181952781|isaiah_hawks~7714607041012075790|foageez~7518124435031854367|dixiemae82~7687602539059072286|dmarie317~7698970361454447885|dancewithkate_~7706539277982649614|graceful.ministri~7708456425248296244|littlehearts4jesus~7711184562927226126|jenniferthomasino~7705128527045201165";
+const CAT = {D:"Dance Challenges",L:"Line Dances",G:"Gospel & Afro",H:"Hip-Hop",W:"Worship",C:"Church Vibes"};
+const VIDS = [];
+RAW.split("#").forEach(line=>{const [c,...items]=line.split("|");items.forEach(it=>{const [u,id]=it.split("~");if(id)VIDS.push({u,id,c,cat:CAT[c]})})});
+const TABS = [["foryou","For You"],["D","Challenges"],["L","Line Dance"],["G","Gospel & Afro"],["H","Hip-Hop"],["W","Worship"],["C","Church"],["liked","Liked"]];
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const thumb=(id,q="hqdefault")=>`https://i.ytimg.com/vi/${id}/${q}.jpg`;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const liked=new Set(ls.get("hr2-liked",[]));
-let tab=ls.get("hr2-tab","foryou");
-let muted=false,started=false,ready=false,player=null,idx=-1,feedList=[],gen=null,recent=[];
-const feed=$("#feed"),screen=$("#screen");
-
+const liked=new Set(ls.get("hr3-liked",[]));
+const bad=new Set(ls.get("hr3-bad",[]));
+let tab=ls.get("hr3-tab","foryou");
+let muted=false,started=false,idx=-1,list=[],gen=null,recent=[];
+const feed=$("#feed");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const isDec=new Date().getMonth()===11;
 
-// endless generator: never runs out, never repeats a song within the last ~40
+// endless stream: reshuffles forever, never repeats within the last 60
 function* stream(t){
-  let first=true;
   while(true){
     let pool;
-    if(t==="foryou"){
-      const hot=shuffle(SONGS.filter(s=>s.hot));
-      const rest=shuffle(SONGS.filter(s=>!s.hot&&(isDec||s.g!=="Christmas")));
-      pool=[];let h=0,r=0;
-      if(first){pool.push(...hot.slice(0,5));h=5}
-      while(h<hot.length||r<rest.length){if(r<rest.length)pool.push(rest[r++]);if(r<rest.length)pool.push(rest[r++]);if(h<hot.length&&Math.random()<.5)pool.push(hot[h++]);if(r>=rest.length&&h<hot.length)pool.push(hot[h++])}
-    }else if(t==="trending")pool=first?SONGS.filter(s=>s.hot):shuffle(SONGS.filter(s=>s.hot));
-    else if(t==="liked")pool=shuffle(SONGS.filter(s=>liked.has(s.id)));
-    else pool=shuffle(SONGS.filter(s=>s.g===t));
+    if(t==="foryou"){const by={};shuffle(VIDS).forEach(v=>(by[v.c]=by[v.c]||[]).push(v));const keys=Object.keys(by);pool=[];let more=true;while(more){more=false;for(const k of shuffle(keys)){const v=by[k].pop();if(v){pool.push(v);more=true}}}}
+    else if(t==="liked")pool=shuffle(VIDS.filter(v=>liked.has(v.id)));
+    else pool=shuffle(VIDS.filter(v=>v.c===t));
+    pool=pool.filter(v=>!bad.has(v.id));
     if(!pool.length)return;
-    first=false;
-    for(const s of pool){if(recent.includes(s.id)&&pool.length>40)continue;recent.push(s.id);if(recent.length>40)recent.shift();yield s}
+    for(const v of pool){if(recent.includes(v.id)&&pool.length>60)continue;recent.push(v.id);if(recent.length>60)recent.shift();yield v}
   }
 }
 
-function slideHTML(s,i){
-  const liv=liked.has(s.id);
+const initial=u=>esc((u.replace(/[^a-z0-9]/gi,"")[0]||"H").toUpperCase());
+function slideHTML(v,i){
+  const on=liked.has(v.id);
   return `<section class="slide" data-i="${i}">
-    <div class="thumb" style="background-image:url(${thumb(s.id)})"></div>
-    <div class="shade"></div><div class="loader"></div>
+    <div class="tt"><div class="ph"><b>Loading…</b></div></div>
+    <div class="shade"></div><div class="shield"></div><div class="loader"></div>
     <div class="flash"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></div>
-    <div class="meta">
-      ${s.hot?`<span class="badge hot"><svg class="ico" viewBox="0 0 24 24" style="width:13px;height:13px"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-7 1-10z" fill="#2a1a00" stroke="none"/></svg>Trending</span>`:`<span class="badge">${esc(s.g)}</span>`}
-      <h2>${esc(s.t)}</h2><p>${esc(s.a)}</p>
-      <div class="sound"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>${esc(s.t)} · ${esc(s.a)} · Heaven Radio &nbsp;&nbsp;&nbsp; ${esc(s.t)} · ${esc(s.a)} · Heaven Radio &nbsp;&nbsp;&nbsp;</span></div>
-    </div>
+    <div class="meta"><a class="creator" href="https://www.tiktok.com/@${esc(v.u)}/video/${esc(v.id)}" target="_blank" rel="noopener" style="pointer-events:auto;color:#fff;text-decoration:none"><i>${initial(v.u)}</i>@${esc(v.u)}</a><span class="badge">${esc(v.cat)}</span></div>
     <div class="rail">
-      <button class="like${liv?" on":""}" data-act="like" aria-label="Like"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.6-9.3A5.4 5.4 0 0 1 12 5.6a5.4 5.4 0 0 1 9.6 5.6c-2.1 4.7-9.6 9.3-9.6 9.3z"/></svg></span>${liv?"Liked":"Like"}</button>
+      <button class="like${on?" on":""}" data-act="like" aria-label="Like"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.6-9.3A5.4 5.4 0 0 1 12 5.6a5.4 5.4 0 0 1 9.6 5.6c-2.1 4.7-9.6 9.3-9.6 9.3z"/></svg></span>${on?"Liked":"Like"}</button>
       <button data-act="share" aria-label="Share"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg></span>Share</button>
-      <button data-act="next" aria-label="Next song"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>Next</button>
-      <div class="disc"><i style="background-image:url(${thumb(s.id,"default")})"></i></div>
+      <button data-act="next" aria-label="Next"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>Next</button>
     </div>
     <div class="bar"><i></i></div>
   </section>`;
 }
-
-function more(n=6){
-  if(!gen)return;
-  let html="";
-  for(let k=0;k<n;k++){const r=gen.next();if(r.done)break;feedList.push(r.value);html+=slideHTML(r.value,feedList.length-1)}
-  if(html)feed.insertAdjacentHTML("beforeend",html);
-}
-
-function setTab(t){
-  tab=t;ls.set("hr2-tab",t);recent=[];
-  feedList=[];idx=-1;feed.innerHTML="";feed.scrollTop=0;gen=stream(t);more(8);
-  if(!feedList.length)feed.innerHTML=`<div class="slide" style="display:grid;place-items:center;text-align:center;padding:30px"><div><h2 style="font-size:24px">No liked songs yet</h2><p style="color:var(--dim);margin-top:8px">Double-tap any video or tap the heart to save it here.</p></div></div>`;
-  renderNav();
-  if(started)activate(0);
-}
-
-function renderNav(){
-  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-tab="${esc(k)}">${esc(l)}</button>`).join("");
-  $("#nav").innerHTML=TABS.map(([k,l],i)=>`${i===2||i===10?"<hr>":""}<button class="${k===tab?"on":""}" data-tab="${esc(k)}"><span class="dot"></span>${esc(k==="Afro Gospel"?"Afro Gospel":l)}${k==="liked"?` <span style="margin-left:auto;color:var(--dim);font-size:12px">${liked.size}</span>`:""}</button>`).join("");
-  $(".tabs .on")?.scrollIntoView({inline:"center",block:"nearest"});
-}
-
-function renderNext(){
-  const cur=feedList[idx];if(!cur)return;
-  while(feedList.length<idx+8&&gen){const before=feedList.length;more(4);if(feedList.length===before)break}
-  const up=feedList.slice(idx+1,idx+8);
-  $("#next").innerHTML=`<div class="now"><small><span class="eq"><i></i><i></i><i></i></span>Now playing</small><b>${esc(cur.t)}</b><span>${esc(cur.a)}</span></div>
-  <h3>Up next <b>${SONGS.length} songs · never ends</b></h3>`+up.map((s,k)=>`<button class="qi" data-jump="${idx+1+k}"><img src="${thumb(s.id,"mqdefault")}" alt="" loading="lazy"><div><b>${esc(s.t)}</b><span>${esc(s.a)}</span></div></button>`).join("");
-  $("#amb").style.backgroundImage=`url(${thumb(cur.id)})`;
-}
-
-// ===== player: one persistent YouTube player sits behind the feed
-function sizePlayer(){
-  const W=screen.clientWidth,H=screen.clientHeight;
-  const w=Math.max(W,H*16/9),h=Math.max(H,W*9/16);
-  const f=$("#pl iframe");if(f){f.style.width=w+"px";f.style.height=h+"px"}
-}
-function makePlayer(id){
-  player=new YT.Player("yt",{videoId:id,width:"100%",height:"100%",
-    playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,iv_load_policy:3,modestbranding:1,playsinline:1,rel:0},
-    events:{onReady:e=>{sizePlayer();if(muted)e.target.mute();e.target.playVideo()},onStateChange:onState,onError:onErr}});
-}
-let errT;
-function onErr(){const s=slide(idx);if(s)s.classList.remove("loading");toast("Video unavailable here, skipping");clearTimeout(errT);errT=setTimeout(()=>go(1),900)}
-function onState(e){
-  const s=slide(idx);if(!s)return;
-  if(e.data===YT.PlayerState.PLAYING){s.classList.add("live","playing");s.classList.remove("loading");$("#pl").classList.add("show")}
-  else if(e.data===YT.PlayerState.PAUSED){s.classList.remove("playing")}
-  else if(e.data===YT.PlayerState.BUFFERING){s.classList.add("loading")}
-  else if(e.data===YT.PlayerState.ENDED){go(1)}
-}
+function more(n=6){if(!gen)return;let h="";for(let k=0;k<n;k++){const r=gen.next();if(r.done)break;list.push(r.value);h+=slideHTML(r.value,list.length-1)}if(h)feed.insertAdjacentHTML("beforeend",h)}
 const slide=i=>feed.querySelector(`.slide[data-i="${i}"]`);
+
+// ===== TikTok players: current + next are mounted, the rest are placeholders
+const P="https://www.tiktok.com/player/v1/";
+const params="?autoplay=0&loop=0&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&music_info=1&description=0&rel=0&native_context_menu=0&closed_caption=0";
+const frames=new Map();
+function mount(i){
+  if(frames.has(i)||!list[i])return;const s=slide(i);if(!s)return;
+  const f=document.createElement("iframe");f.src=P+list[i].id+params;f.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";f.title="TikTok video by @"+list[i].u;
+  f.addEventListener("load",()=>{s.querySelector(".ph")?.remove()});
+  s.querySelector(".tt").appendChild(f);frames.set(i,f);
+}
+function unmount(i){const f=frames.get(i);if(!f)return;f.remove();frames.delete(i);ready.delete(i);const tt=slide(i)?.querySelector(".tt");if(tt&&!tt.querySelector(".ph"))tt.innerHTML='<div class="ph"><b>Loading…</b></div>'}
+const send=(i,type,value)=>{const f=frames.get(i);if(f&&f.contentWindow)f.contentWindow.postMessage(value===undefined?{"x-tiktok-player":true,type}:{"x-tiktok-player":true,type,value},"*")};
+const ready=new Set();
+let watchdog;
 function activate(i){
-  if(i===idx||!feedList[i])return;
-  const prev=slide(idx);if(prev){prev.classList.remove("live","playing","loading");prev.querySelector(".bar i").style.width="0"}
-  idx=i;const s=slide(i);s.classList.add("loading");
-  $("#pl").classList.remove("show");
-  const id=feedList[i].id;
-  if(!ready)return;
-  if(!player)makePlayer(id);else{player.loadVideoById(id);if(muted)player.mute();else player.unMute()}
-  clearTimeout(window._stuck);window._stuck=setTimeout(()=>{if(idx===i&&!s.classList.contains("live")){s.classList.remove("loading");const f=s.querySelector(".flash");f.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';f.classList.add("show");f.style.pointerEvents="auto";f.onclick=ev=>{ev.stopPropagation();f.classList.remove("show");player&&player.playVideo&&player.playVideo()};toast("Tap play to start the music")}},7000);
-  if(feedList.length-i<5)more(6);
+  if(i===idx||!list[i])return;
+  const prev=idx;idx=i;
+  if(prev>=0){send(prev,"pause");slide(prev)?.classList.remove("live","playing","loading")}
+  for(const k of [...frames.keys()])if(k<i-1||k>i+1)unmount(k);
+  mount(i);mount(i+1);
+  const s=slide(i);s.classList.add("loading");
+  if(ready.has(i))startPlay(i);
+  if(list.length-i<5)more(6);
+  clearTimeout(watchdog);watchdog=setTimeout(()=>{if(idx===i&&!s.classList.contains("playing")){toast("Skipping a video that won't load");skip(i)}},12000);
   renderNext();
 }
+function startPlay(i){if(i!==idx)return;send(i,muted?"mute":"unMute");send(i,"play")}
+function skip(i){bad.add(list[i].id);ls.set("hr3-bad",[...bad].slice(-300));go(1)}
+window.addEventListener("message",e=>{
+  const m=e.data;if(!m||m["x-tiktok-player"]!==true)return;
+  let i=-1;for(const [k,f] of frames)if(f.contentWindow===e.source)i=k;if(i<0)return;
+  const s=slide(i);
+  if(m.type==="onPlayerReady"){ready.add(i);if(i===idx&&started)startPlay(i);else send(i,"pause")}
+  else if(m.type==="onStateChange"){
+    if(i!==idx)return;
+    if(m.value===1){s.classList.add("live","playing");s.classList.remove("loading")}
+    else if(m.value===2)s.classList.remove("playing");
+    else if(m.value===3)s.classList.add("loading");
+    else if(m.value===0)go(1);
+  }
+  else if(m.type==="onCurrentTime"&&i===idx&&m.value&&m.value.duration){s.querySelector(".bar i").style.width=(m.value.currentTime/m.value.duration*100)+"%";if(m.value.currentTime>0){s.classList.add("playing");s.classList.remove("loading")}}
+  else if(m.type==="onPlayerError"&&i===idx){
+    const c=m.value&&m.value.errorCode;
+    if(c===3002){send(i,"mute");send(i,"play");$("#soundPill").classList.add("show")}
+    else{toast("Skipping a video that's unavailable");skip(i)}
+  }
+});
+
 function go(d){const n=Math.max(0,idx+d);if(!slide(n))more(6);slide(n)?.scrollIntoView({behavior:"smooth"})}
-
 let st;
-feed.addEventListener("scroll",()=>{clearTimeout(st);
-  const i=Math.round(feed.scrollTop/feed.clientHeight);
-  if(i!==idx)$("#pl").classList.remove("show");
-  st=setTimeout(()=>{const j=Math.round(feed.scrollTop/feed.clientHeight);if(started){if(j!==idx)activate(j);else $("#pl").classList.toggle("show",slide(idx)?.classList.contains("live"))}},120)},{passive:true});
+feed.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(()=>{const j=Math.round(feed.scrollTop/feed.clientHeight);if(started&&j!==idx)activate(j)},110)},{passive:true});
 
-let lastT=0;setInterval(()=>{if(!player||!player.getDuration)return;const d=player.getDuration(),t=player.getCurrentTime();const s=slide(idx);if(s&&d)s.querySelector(".bar i").style.width=(t/d*100)+"%";if(s&&t>lastT+.2&&!s.classList.contains("live")){s.classList.add("live","playing");s.classList.remove("loading");$("#pl").classList.add("show");s.querySelector(".flash").classList.remove("show")}lastT=t},300);
+function setTab(t){
+  tab=t;ls.set("hr3-tab",t);recent=[];
+  for(const k of [...frames.keys()])unmount(k);ready.clear();
+  list=[];idx=-1;feed.innerHTML="";feed.scrollTop=0;gen=stream(t);more(8);
+  if(!list.length)feed.innerHTML=`<div class="slide" style="display:grid;place-items:center;text-align:center;padding:30px"><div><h2 style="font-size:24px">No liked videos yet</h2><p style="color:var(--dim);margin-top:8px">Double-tap any video or tap the heart to save it here.</p></div></div>`;
+  renderNav();if(started&&list.length)activate(0);
+}
+function renderNav(){
+  $("#tabs").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${esc(l)}</button>`).join("");
+  $("#nav").innerHTML=TABS.map(([k,l],i)=>`${i===1||i===7?"<hr>":""}<button class="${k===tab?"on":""}" data-tab="${k}"><span class="dot"></span>${esc(k.length===1?CAT[k]:l)}${k==="liked"?` <span style="margin-left:auto;color:var(--dim);font-size:12px">${liked.size}</span>`:""}</button>`).join("");
+  $(".tabs .on")?.scrollIntoView({inline:"center",block:"nearest"});
+}
+function renderNext(){
+  const cur=list[idx];if(!cur)return;
+  const up=list.slice(idx+1,idx+8);
+  $("#next").innerHTML=`<div class="now"><small><span class="eq"><i></i><i></i><i></i></span>Now playing</small><b>@${esc(cur.u)}</b><span>${esc(cur.cat)}</span></div><h3>Up next <b>${VIDS.length} videos · never ends</b></h3>`+up.map((v,k)=>`<button class="qi" data-jump="${idx+1+k}"><span class="av">${initial(v.u)}</span><div><b>@${esc(v.u)}</b><span>${esc(v.cat)}</span></div></button>`).join("");
+}
 
-// ===== interactions
+// ===== gestures: tap = pause/play, double-tap = like
 let lastTap=0,tapT;
 feed.addEventListener("click",e=>{
-  const b=e.target.closest("[data-act]");const s=e.target.closest(".slide");
-  if(b&&s){const song=feedList[+s.dataset.i];act(b.dataset.act,song,b);return}
-  if(!s||+s.dataset.i!==idx||!player)return;
+  const b=e.target.closest("[data-act]"),s=e.target.closest(".slide");
+  if(b&&s){act(b.dataset.act,list[+s.dataset.i],b);return}
+  if(!e.target.closest(".shield")||!s||+s.dataset.i!==idx)return;
   const now=Date.now();
-  if(now-lastTap<300){clearTimeout(tapT);burst(e,s);if(!liked.has(feedList[idx].id))act("like",feedList[idx],s.querySelector(".like"))}
+  if(now-lastTap<300){clearTimeout(tapT);burst(e,s);if(!liked.has(list[idx].id))act("like",list[idx],s.querySelector(".like"))}
   else tapT=setTimeout(()=>togglePlay(s),300);
   lastTap=now;
 });
-function togglePlay(s){const st=player.getPlayerState();const f=s.querySelector(".flash");
-  if(st===1){player.pauseVideo();f.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'}else{player.playVideo();f.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>'}
+function togglePlay(s){const f=s.querySelector(".flash");$("#soundPill").classList.remove("show");
+  if(s.classList.contains("playing")){send(idx,"pause");f.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'}
+  else{if(!muted)send(idx,"unMute");send(idx,"play");f.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>'}
   f.classList.add("show");setTimeout(()=>f.classList.remove("show"),600)}
-function burst(e,s){const r=s.getBoundingClientRect();const h=document.createElementNS("http://www.w3.org/2000/svg","svg");h.setAttribute("viewBox","0 0 24 24");h.classList.add("heart");h.style.left=(e.clientX-r.left)+"px";h.style.top=(e.clientY-r.top)+"px";h.innerHTML='<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset="1" stop-color="#ff2d62"/></linearGradient></defs><path fill="url(#hg)" d="M12 20.5s-7.5-4.6-9.6-9.3A5.4 5.4 0 0 1 12 5.6a5.4 5.4 0 0 1 9.6 5.6c-2.1 4.7-9.6 9.3-9.6 9.3z"/>';s.appendChild(h);setTimeout(()=>h.remove(),950)}
-async function act(a,song,btn){
-  if(a==="like"){if(liked.has(song.id))liked.delete(song.id);else liked.add(song.id);ls.set("hr2-liked",[...liked]);
-    document.querySelectorAll(".slide").forEach(sl=>{if(feedList[+sl.dataset.i]?.id===song.id){const l=sl.querySelector(".like");l.classList.toggle("on",liked.has(song.id));l.lastChild.textContent=liked.has(song.id)?"Liked":"Like"}});
-    btn?.classList.add("pop");setTimeout(()=>btn?.classList.remove("pop"),400);renderNav();toast(liked.has(song.id)?"Saved to Liked":"Removed from Liked")}
+function burst(e,s){const r=s.getBoundingClientRect();const h=document.createElementNS("http://www.w3.org/2000/svg","svg");h.setAttribute("viewBox","0 0 24 24");h.classList.add("heart");h.style.left=(e.clientX-r.left)+"px";h.style.top=(e.clientY-r.top)+"px";h.style.zIndex=4;h.innerHTML='<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset="1" stop-color="#ff2d62"/></linearGradient></defs><path fill="url(#hg)" d="M12 20.5s-7.5-4.6-9.6-9.3A5.4 5.4 0 0 1 12 5.6a5.4 5.4 0 0 1 9.6 5.6c-2.1 4.7-9.6 9.3-9.6 9.3z"/>';s.appendChild(h);setTimeout(()=>h.remove(),950)}
+async function act(a,v,btn){
+  if(a==="like"){liked.has(v.id)?liked.delete(v.id):liked.add(v.id);ls.set("hr3-liked",[...liked]);
+    feed.querySelectorAll(".slide").forEach(sl=>{if(list[+sl.dataset.i]?.id===v.id){const l=sl.querySelector(".like");l.classList.toggle("on",liked.has(v.id));l.lastChild.textContent=liked.has(v.id)?"Liked":"Like"}});
+    btn?.classList.add("pop");setTimeout(()=>btn?.classList.remove("pop"),400);renderNav();toast(liked.has(v.id)?"Saved to Liked":"Removed from Liked")}
   if(a==="next")go(1);
-  if(a==="share"){const url="https://www.youtube.com/watch?v="+song.id;const text=`${song.t} by ${song.a}, on Heaven Radio`;
-    try{if(navigator.share){await navigator.share({title:"Heaven Radio",text,url});return}await navigator.clipboard.writeText(text+" "+url);toast("Link copied")}catch(err){toast(url)}}
+  if(a==="share"){const url=`https://www.tiktok.com/@${v.u}/video/${v.id}`;try{if(navigator.share){await navigator.share({title:"Heaven Radio",text:`@${v.u} on Heaven Radio`,url});return}await navigator.clipboard.writeText(url);toast("Link copied")}catch(err){toast(url)}}
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-tab]");if(t){setTab(t.dataset.tab);return}
-  const j=e.target.closest("[data-jump]");if(j){slide(+j.dataset.jump)?.scrollIntoView({behavior:"smooth"});return}
-  const p=e.target.closest("[data-play]");if(p){playNext(BY.get(p.dataset.play));closeSearch();return}
+  const j=e.target.closest("[data-jump]");if(j){slide(+j.dataset.jump)?.scrollIntoView({behavior:"smooth"})}
 });
-function playNext(s){if(!s)return;const i=idx+1;feedList.splice(i,0,s);
-  // rebuild slides after current so indexes stay in order
-  feed.querySelectorAll(".slide").forEach(el=>{if(+el.dataset.i>=i)el.remove()});
-  feed.insertAdjacentHTML("beforeend",feedList.slice(i).map((x,k)=>slideHTML(x,i+k)).join(""));
-  go(1)}
-
+$("#soundPill").onclick=()=>{muted=false;muteSvg();send(idx,"unMute");send(idx,"play");$("#soundPill").classList.remove("show")};
 const muteSvg=()=>$("#muteIco").innerHTML=muted?'<path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/>':'<path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>';
-$("#muteBtn").onclick=()=>{muted=!muted;muteSvg();if(player){muted?player.mute():player.unMute()}toast(muted?"Sound off":"Sound on")};
-muteSvg();
-
-// search
-const sheet=$("#sheet"),q=$("#q");
-function openSearch(){sheet.classList.add("open");q.value="";renderResults("");setTimeout(()=>q.focus(),50)}
-function closeSearch(){sheet.classList.remove("open")}
-function renderResults(v){v=v.trim().toLowerCase();
-  const r=(v?SONGS.filter(s=>(s.t+" "+s.a+" "+s.g).toLowerCase().includes(v)):SONGS.filter(s=>s.hot)).slice(0,60);
-  $("#results").innerHTML=(v?"":`<div style="padding:6px 10px 10px;color:var(--dim);font-size:13px">Trending now</div>`)+(r.length?r.map(s=>`<button class="qi" data-play="${esc(s.id)}"><img src="${thumb(s.id,"mqdefault")}" alt="" loading="lazy"><div><b>${esc(s.t)}</b><span>${esc(s.a)} · ${esc(s.g)}</span></div></button>`).join(""):`<div class="empty">No songs match “${esc(v)}”</div>`)}
-$("#searchBtn").onclick=openSearch;$("#closeS").onclick=closeSearch;
-sheet.addEventListener("click",e=>{if(e.target===sheet)closeSearch()});
-q.addEventListener("input",()=>renderResults(q.value));
-
-document.addEventListener("keydown",e=>{
-  if(sheet.classList.contains("open")){if(e.key==="Escape")closeSearch();return}
-  if(!started)return;
+$("#muteBtn").onclick=()=>{muted=!muted;muteSvg();send(idx,muted?"mute":"unMute");toast(muted?"Sound off":"Sound on")};muteSvg();
+document.addEventListener("keydown",e=>{if(!started)return;
   if(e.key==="ArrowDown"||e.key==="j"){e.preventDefault();go(1)}
   else if(e.key==="ArrowUp"||e.key==="k"){e.preventDefault();go(-1)}
-  else if(e.key===" "){e.preventDefault();const s=slide(idx);if(s&&player)togglePlay(s)}
+  else if(e.key===" "){e.preventDefault();const s=slide(idx);if(s)togglePlay(s)}
   else if(e.key==="m")$("#muteBtn").click();
-  else if(e.key==="l"&&feedList[idx])act("like",feedList[idx],slide(idx)?.querySelector(".like"));
-  else if(e.key==="/"){e.preventDefault();openSearch()}
-});
-
+  else if(e.key==="l"&&list[idx])act("like",list[idx],slide(idx)?.querySelector(".like"))});
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1800)}
-new ResizeObserver(sizePlayer).observe(screen);
 
-// ===== start
-$("#count").textContent=`${SONGS.length} songs and counting · plays forever`;
-if(location.protocol==="file:"){$("#count").innerHTML='<b style="color:#ffb4b4">Music can\'t play from a file on your computer.</b><br>YouTube only plays on a real website. Drag this file onto app.netlify.com/drop to get a free link.'}
-$("#enter").onclick=()=>{$("#gate").classList.add("gone");started=true;const i=Math.round(feed.scrollTop/feed.clientHeight);idx=-1;activate(i);if(!ls.get("hr2-hint",0)){ls.set("hr2-hint",1)}else $("#hint").remove()};
-window.onYouTubeIframeAPIReady=()=>{ready=true;if(started){const i=idx;idx=-1;activate(Math.max(0,i))}};
-const tag=document.createElement("script");tag.src="https://www.youtube.com/iframe_api";document.head.appendChild(tag);
+$("#count").textContent=`${VIDS.length} TikTok videos · plays forever · no ads`;
+$("#enter").onclick=()=>{$("#gate").classList.add("gone");started=true;const i=Math.round(feed.scrollTop/feed.clientHeight);idx=-1;activate(i);if(ls.get("hr3-hint",0))$("#hint").remove();else ls.set("hr3-hint",1)};
 setTab(TABS.some(t=>t[0]===tab)?tab:"foryou");
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
