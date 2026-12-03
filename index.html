@@ -252,6 +252,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const liked=new Set(ls.get("hr3-liked",[]));
 const bad=new Set(ls.get("hr4-bad",[]));
+const blocked=new Set(ls.get("hr4-blocked",[])); // creators this viewer reported: never shown again
+const REPORT_EMAIL="rizzcucumbers@gmail.com";
 let tab=ls.get("hr3-tab","foryou");
 let muted=false,started=false,idx=-1,list=[],gen=null,recent=[];
 const feed=$("#feed");
@@ -264,7 +266,7 @@ function* stream(t){
     if(t==="foryou"){const by={};shuffle(VIDS).forEach(v=>(by[v.c]=by[v.c]||[]).push(v));const keys=Object.keys(by);pool=[];let more=true;while(more){more=false;for(const k of shuffle(keys)){const v=by[k].pop();if(v){pool.push(v);more=true}}}}
     else if(t==="liked")pool=shuffle(VIDS.filter(v=>liked.has(v.id)));
     else pool=shuffle(VIDS.filter(v=>v.c===t));
-    pool=pool.filter(v=>!bad.has(v.id)&&!BLOCK.has(v.u));
+    pool=pool.filter(v=>!bad.has(v.id)&&!BLOCK.has(v.u)&&!blocked.has(v.u));
     if(!pool.length)return;
     for(const v of pool){if(recent.includes(v.id)&&pool.length>60)continue;recent.push(v.id);if(recent.length>60)recent.shift();yield v}
   }
@@ -289,6 +291,7 @@ function slideHTML(v,i){
       <button class="like${on?" on":""}" data-act="like" aria-label="Like"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.6-9.3A5.4 5.4 0 0 1 12 5.6a5.4 5.4 0 0 1 9.6 5.6c-2.1 4.7-9.6 9.3-9.6 9.3z"/></svg></span><span class="ln">${fmt(likeCount(v))}</span></button>
       <button data-act="share" aria-label="Share"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M14 5l7 7-7 7M21 12H9a6 6 0 0 0-6 6"/></svg></span>Share</button>
       <button data-act="next" aria-label="Next"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>Next</button>
+      <button data-act="report" aria-label="Report this video"><span class="round"><svg class="ico" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>Report</button>
     </div>
     <div class="bar"><i></i></div>
   </section>`;
@@ -403,6 +406,12 @@ async function act(a,v,btn){
     if(liked.has(v.id))pushHeaven(v);paintLikes(v);
     btn?.classList.add("pop");setTimeout(()=>btn?.classList.remove("pop"),400);renderNav();toast(liked.has(v.id)?"♥ Liked on Heaven · saved to Liked":"Removed from Liked")}
   if(a==="next")go(1);
+  if(a==="report"){
+    blocked.add(v.u);ls.set("hr4-blocked",[...blocked]);bad.add(v.id);ls.set("hr4-bad",[...bad].slice(-300));
+    toast("Reported. You won't see @"+v.u+" again.");
+    const body="Video: https://www.tiktok.com/@"+v.u+"/video/"+v.id+"\nCreator: @"+v.u+"\n\nWhat's wrong with this video? (optional)\n";
+    const m=document.createElement("a");m.href="mailto:"+REPORT_EMAIL+"?subject="+encodeURIComponent("Heaven Radio report: @"+v.u+" "+v.id)+"&body="+encodeURIComponent(body);
+    setTimeout(()=>{m.click();go(1)},700)}
   if(a==="share"){const url=`https://www.tiktok.com/@${v.u}/video/${v.id}`;try{if(navigator.share){await navigator.share({title:"Heaven Radio",text:`@${v.u} on Heaven Radio`,url});return}await navigator.clipboard.writeText(url);toast("Link copied")}catch(err){toast(url)}}
 }
 document.addEventListener("click",e=>{
