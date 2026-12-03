@@ -325,7 +325,8 @@ function activate(i){
   const s=slide(i);s.classList.add("loading");
   if(ready.has(i)){send(i,"seekTo",0);startPlay(i)}
   for(let k=1;k<=AHEAD;k++)setTimeout(()=>{if(idx===i)mount(i+k)},k===1?300:1500);
-  clearTimeout(watchdog);watchdog=setTimeout(()=>{if(idx===i&&!s.classList.contains("live")){toast("Skipping a video that won't load");skip(i)}},8000);
+  // keep worship flowing: if this video is slow and the next one is already loaded, move on after 4s; give up on it after 9s
+  clearTimeout(watchdog);watchdog=setTimeout(()=>{if(idx!==i||s.classList.contains("live"))return;if(ready.has(i+1)){go(1);return}watchdog=setTimeout(()=>{if(idx===i&&!s.classList.contains("live")){toast("Skipping a video that won't load");skip(i)}},5000)},4000);
   renderNext();pullHeaven(list[i]);
 }
 function startPlay(i){if(i!==idx)return;send(i,muted?"mute":"unMute");send(i,"play")}
