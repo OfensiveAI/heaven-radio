@@ -249,7 +249,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const liked=new Set(ls.get("hr3-liked",[]));
-const bad=new Set(ls.get("hr3-bad",[]));
+const bad=new Set(ls.get("hr4-bad",[]));
 let tab=ls.get("hr3-tab","foryou");
 let muted=false,started=false,idx=-1,list=[],gen=null,recent=[];
 const feed=$("#feed");
@@ -320,12 +320,12 @@ function activate(i){
   renderNext();pullHeaven(list[i]);
 }
 function startPlay(i){if(i!==idx)return;send(i,muted?"mute":"unMute");send(i,"play")}
-function skip(i){bad.add(list[i].id);ls.set("hr3-bad",[...bad].slice(-300));go(1)}
+function skip(i){bad.add(list[i].id);ls.set("hr4-bad",[...bad].slice(-300));go(1)}
 window.addEventListener("message",e=>{
   const m=e.data;if(!m||m["x-tiktok-player"]!==true)return;
   let i=-1;for(const [k,f] of frames)if(f.contentWindow===e.source)i=k;if(i<0)return;
   const s=slide(i);
-  if(m.type==="onPlayerReady"){ready.add(i);if(i===idx&&started){send(i,muted?"mute":"unMute");setTimeout(()=>{if(i===idx&&!muted)send(i,"unMute")},800)}else send(i,"pause")}
+  if(m.type==="onPlayerReady"){ready.add(i);if(i===idx&&started){startPlay(i);setTimeout(()=>{if(i===idx&&!muted&&!paused)send(i,"unMute")},800)}else send(i,"pause")}
   else if(m.type==="onStateChange"){
     if(i!==idx)return;
     if(m.value===1){s.classList.add("live","playing");s.classList.remove("loading")}
